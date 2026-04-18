@@ -1,11 +1,14 @@
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
+
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class CastVoteImp extends UnicastRemoteObject implements CastVote {
-	// book genres
+	// book genres voting, given in order of my personal preference!
+	// (best to worst, top to bottom)
 	private final String[] votingOptions = {
 			"Romance",
 			"Fantasy",
@@ -30,8 +33,9 @@ public class CastVoteImp extends UnicastRemoteObject implements CastVote {
 	}
 
 	@Override
-	public String requestTicket() throws RemoteException {
-		String ticket = String.valueOf((int) (Math.random() * 900000) + 100000);
+	public String requestTicket() {
+		String ticket = String
+				.valueOf(100000 + ThreadLocalRandom.current().nextInt(900000));
 		validTickets.add(ticket);
 		System.out.println("Ticket issued: " + ticket);
 		return ticket;
@@ -87,7 +91,7 @@ public class CastVoteImp extends UnicastRemoteObject implements CastVote {
 	}
 
 	@Override
-	public String[] getVotingOptions() throws RemoteException {
+	public String[] getVotingOptions() {
 		return votingOptions;
 	}
 }
