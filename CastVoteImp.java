@@ -32,7 +32,6 @@ public class CastVoteImp extends UnicastRemoteObject implements CastVote {
 		}
 	}
 
-	@Override
 	public String requestTicket() {
 		String ticket = String
 				.valueOf(100000 + ThreadLocalRandom.current().nextInt(900000));
@@ -41,7 +40,6 @@ public class CastVoteImp extends UnicastRemoteObject implements CastVote {
 		return ticket;
 	}
 
-	@Override
 	public void vote(String ticket, int choice) throws RemoteException {
 		if (!validTickets.contains(ticket)) {
 			throw new RemoteException("[ERROR] Invalid ticket => request a ticket first");
@@ -59,7 +57,6 @@ public class CastVoteImp extends UnicastRemoteObject implements CastVote {
 		System.out.println("[INFO] Vote recorded: ticket=" + ticket + ", choice=" + votingOptions[choice]);
 	}
 
-	@Override
 	public String getVotingResults(String ticket) throws RemoteException {
 		if (!validTickets.contains(ticket)) {
 			throw new RemoteException("[ERROR] Invalid ticket => Request a ticket first");
@@ -76,7 +73,7 @@ public class CastVoteImp extends UnicastRemoteObject implements CastVote {
 
 		StringBuilder sb = new StringBuilder();
 
-		sb.append("\nVOTING RESUTLS\n");
+		sb.append("VOTING RESULTS:");
 
 		for (int i = 0; i < votingOptions.length; i++) {
 			int count = voteCounts[i].get();
@@ -90,7 +87,6 @@ public class CastVoteImp extends UnicastRemoteObject implements CastVote {
 		return sb.toString();
 	}
 
-	@Override
 	public String[] getVotingOptions() {
 		return votingOptions;
 	}

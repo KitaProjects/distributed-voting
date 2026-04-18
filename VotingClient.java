@@ -7,16 +7,16 @@ public class VotingClient {
 		try {
 			Registry registry = LocateRegistry.getRegistry("localhost", 1099);
 
-			CastVote stub = (CastVote) registry.lookup("VotingServ");
+			CastVote serv = (CastVote) registry.lookup("VotingServ");
 
 			System.out.println("[INFO] connected to voting server");
 
 			// 1: Request ticket
-			String ticket = stub.requestTicket();
+			String ticket = serv.requestTicket();
 			System.out.println("[INFO] ticket number " + ticket);
 
 			// 2: get and display available voting options
-			String[] options = stub.getVotingOptions();
+			String[] options = serv.getVotingOptions();
 			System.out.println("\n[INFO] Available voting options:");
 			for (int i = 0; i < options.length; i++) {
 				System.out.println(i + " " + options[i]);
@@ -40,11 +40,11 @@ public class VotingClient {
 			}
 
 			// 4: cast vote
-			stub.vote(ticket, choice);
+			serv.vote(ticket, choice);
 			System.out.println("[DONE] vote cast: " + options[choice]);
 
 			// 5: request and display results
-			String results = stub.getVotingResults(ticket);
+			String results = serv.getVotingResults(ticket);
 			System.out.println(results);
 
 			scanner.close();
